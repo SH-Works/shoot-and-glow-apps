@@ -6,6 +6,7 @@
 .PHONY: run-dev run-staging run-prod \
         build-dev-apk build-staging-apk build-prod-apk \
         build-prod-ipa \
+        icons \
         test analyze clean get
 
 # ── Run ───────────────────────────────────────────────────────────────────────
@@ -39,6 +40,14 @@ build-prod-aab:
 
 build-prod-ipa:
 	flutter build ipa --flavor prod -t lib/main_prod.dart --release
+
+# ── Icons ─────────────────────────────────────────────────────────────────────
+# Run after replacing any file in assets/icons/ to regenerate all native icons.
+
+icons:
+	dart run flutter_launcher_icons -f flutter_launcher_icons-dev.yaml
+	dart run flutter_launcher_icons -f flutter_launcher_icons-staging.yaml
+	dart run flutter_launcher_icons -f flutter_launcher_icons-prod.yaml
 
 # ── Utilities ─────────────────────────────────────────────────────────────────
 

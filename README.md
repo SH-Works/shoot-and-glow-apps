@@ -32,7 +32,8 @@ A Flutter mobile application for booking **makeup artists** and **photographers*
     - [Android Setup](#147-android-setup)
     - [iOS Setup](#148-ios-setup)
     - [VS Code Integration](#149-vs-code-integration)
-    - [Adding a New Config Value](#1410-adding-a-new-config-value)
+    - [App Icons](#1410-app-icons)
+    - [Adding a New Config Value](#1411-adding-a-new-config-value)
 15. [Adding a New Feature — Step-by-Step](#15-adding-a-new-feature--step-by-step)
 
 ---
@@ -1165,7 +1166,77 @@ No manual `--flavor` or `-t` flags needed — just select and press **F5**.
 
 ---
 
-### 14.10 Adding a New Config Value
+### 14.10 App Icons
+
+#### Source files
+
+Icons live in `assets/icons/`. The generator uses one master image per flavor.
+
+| File | Size | Used for |
+|---|---|---|
+| `App_Store_1024x1024.png` | 1024×1024 | Master source — all iOS sizes + Android adaptive foreground |
+| `Play_Store_512x512.png` | 512×512 | Play Store listing graphic (upload manually) |
+
+#### Generated output
+
+Running the generator produces:
+
+**Android** — placed in flavor-specific `res/` directories so the correct icon
+is automatically picked up by each build variant:
+
+```
+android/app/src/dev/res/
+  mipmap-mdpi/ic_launcher.png          48×48
+  mipmap-hdpi/ic_launcher.png          72×72
+  mipmap-xhdpi/ic_launcher.png         96×96
+  mipmap-xxhdpi/ic_launcher.png        144×144
+  mipmap-xxxhdpi/ic_launcher.png       192×192
+  mipmap-anydpi-v26/ic_launcher.xml    ← adaptive icon descriptor (API 26+)
+  drawable-*/ic_launcher_foreground.png ← adaptive foreground layer
+  values/colors.xml                    ← adaptive background color (#FFFFFF)
+```
+
+The same structure exists under `src/staging/` and `src/prod/`.
+
+**iOS** — flavor-named icon sets in `ios/Runner/Assets.xcassets/`:
+
+```
+AppIcon-dev-20x20@1x.png  …  AppIcon-dev-1024x1024@1x.png   (21 sizes)
+AppIcon-staging-…                                             (21 sizes)
+AppIcon-prod-…                                                (21 sizes)
+```
+
+Each Xcode scheme (dev / staging / prod) references its corresponding icon set
+via `Build Settings → ASSETCATALOG_COMPILER_APPICON_NAME`.
+
+#### Regenerating icons
+
+Run this whenever `App_Store_1024x1024.png` is replaced:
+
+```bash
+make icons
+# equivalent to:
+dart run flutter_launcher_icons -f flutter_launcher_icons-dev.yaml
+dart run flutter_launcher_icons -f flutter_launcher_icons-staging.yaml
+dart run flutter_launcher_icons -f flutter_launcher_icons-prod.yaml
+```
+
+#### Config files
+
+| File | Flavor | Android output dir |
+|---|---|---|
+| `flutter_launcher_icons-dev.yaml` | dev | `android/app/src/dev/res/` |
+| `flutter_launcher_icons-staging.yaml` | staging | `android/app/src/staging/res/` |
+| `flutter_launcher_icons-prod.yaml` | prod | `android/app/src/prod/res/` |
+
+All three use:
+- `adaptive_icon_background: "#FFFFFF"` — white background layer
+- `adaptive_icon_foreground: "assets/icons/App_Store_1024x1024.png"` — SG logo foreground layer
+- `remove_alpha_ios: true` — required by the App Store
+
+---
+
+### 14.11 Adding a New Config Value
 
 When you need a new value that differs between environments (e.g., a feature flag,
 a third-party SDK key, or a WebSocket URL):
