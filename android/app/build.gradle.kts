@@ -1,12 +1,11 @@
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
 android {
-    namespace = "com.example.shootandglow_apps"
+    namespace = "com.shootandglow.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,21 +19,59 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.shootandglow_apps"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        applicationId = "com.shootandglow.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    // ── Flavors ──────────────────────────────────────────────────────────────
+    //
+    // Three product flavors map 1-to-1 with the Dart entry points:
+    //   dev      → lib/main_dev.dart
+    //   staging  → lib/main_staging.dart
+    //   prod     → lib/main_prod.dart
+    //
+    // Each flavor gets its own:
+    //   • applicationId suffix  (allows parallel installs)
+    //   • app label             (visible in the launcher)
+    //   • signingConfig         (debug for dev/staging, release for prod)
+
+    flavorDimensions += "environment"
+
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "ShootAndGlow Dev")
+        }
+        create("staging") {
+            dimension = "environment"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-staging"
+            resValue("string", "app_name", "ShootAndGlow Staging")
+        }
+        create("prod") {
+            dimension = "environment"
+            // no suffix — this is the real app
+            resValue("string", "app_name", "ShootAndGlow")
+        }
+    }
+
     buildTypes {
+        debug {
+            // dev & staging use debug signing automatically
+        }
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // TODO: Replace with your keystore signing config
             signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }

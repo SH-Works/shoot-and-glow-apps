@@ -1,0 +1,58 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // ── Development ──────────────────────────────────────────────────────────
+    {
+      "name": "Run DEV (debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "args": ["--flavor", "dev"],
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Run DEV (profile)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "args": ["--flavor", "dev"],
+      "flutterMode": "profile"
+    },
+
+    // ── Staging ───────────────────────────────────────────────────────────────
+    {
+      "name": "Run STAGING (debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_staging.dart",
+      "args": ["--flavor", "staging"],
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Run STAGING (profile)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_staging.dart",
+      "args": ["--flavor", "staging"],
+      "flutterMode": "profile"
+    },
+
+    // ── Production ────────────────────────────────────────────────────────────
+    {
+      "name": "Run PROD (release)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_prod.dart",
+      "args": ["--flavor", "prod"],
+      "flutterMode": "release"
+    },
+    {
+      "name": "Run PROD (profile)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_prod.dart",
+      "args": ["--flavor", "prod"],
+      "flutterMode": "profile"
+    }
+  ]
+}
