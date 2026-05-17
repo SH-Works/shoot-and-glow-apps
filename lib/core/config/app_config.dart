@@ -62,7 +62,7 @@ class AppConfig {
 
   static AppConfig get dev => AppConfig._(
         flavor: AppFlavor.dev,
-        appName: 'ShootAndGlow Dev',
+        appName: 'Shoot & Glow Dev',
         apiBaseUrl: 'https://api-dev.shootandglow.com/api/v1',
         connectTimeoutMs: 30000,
         receiveTimeoutMs: 30000,
@@ -72,7 +72,7 @@ class AppConfig {
 
   static AppConfig get staging => AppConfig._(
         flavor: AppFlavor.staging,
-        appName: 'ShootAndGlow Staging',
+        appName: 'Shoot & Glow Staging',
         apiBaseUrl: 'https://api-staging.shootandglow.com/api/v1',
         connectTimeoutMs: 20000,
         receiveTimeoutMs: 20000,
@@ -82,7 +82,7 @@ class AppConfig {
 
   static AppConfig get prod => AppConfig._(
         flavor: AppFlavor.prod,
-        appName: 'ShootAndGlow',
+        appName: 'Shoot & Glow',
         apiBaseUrl: 'https://api.shootandglow.com/api/v1',
         connectTimeoutMs: 15000,
         receiveTimeoutMs: 15000,

@@ -1,23 +1,15 @@
 flutter_launcher_icons:
-  # ── Source image ────────────────────────────────────────────────────────────
   image_path: "assets/icons/App_Store_1024x1024.png"
 
-  # ── Android ─────────────────────────────────────────────────────────────────
   android: true
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/icons/App_Store_1024x1024.png"
-  # Puts icons in android/app/src/staging/res/
   flavor: staging
   min_sdk_android: 21
 
-  # ── iOS ─────────────────────────────────────────────────────────────────────
   ios: true
   remove_alpha_ios: true
 
-  # ── Web / Desktop (disabled) ─────────────────────────────────────────────────
-  web:
-    generate: false
-  windows:
-    generate: false
-  macos:
-    generate: false
+  web: { generate: false }
+  windows: { generate: false }
+  macos: { generate: false }

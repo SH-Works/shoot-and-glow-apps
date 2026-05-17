@@ -41,6 +41,12 @@ build-prod-aab:
 build-prod-ipa:
 	flutter build ipa --flavor prod -t lib/main_prod.dart --release
 
+# ── Splash screen ─────────────────────────────────────────────────────────────
+# Run after changing flutter_native_splash.yaml or the source image.
+
+splash:
+	dart run flutter_native_splash:create --path=flutter_native_splash.yaml
+
 # ── Icons ─────────────────────────────────────────────────────────────────────
 # Run after replacing any file in assets/icons/ to regenerate all native icons.
 

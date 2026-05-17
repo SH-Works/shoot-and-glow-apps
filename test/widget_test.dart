@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shootandglow_apps/main.dart';
+import 'package:shootandglow_apps/app.dart';
 
 void main() {
   testWidgets('App smoke test', (WidgetTester tester) async {

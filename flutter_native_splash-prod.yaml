@@ -1,0 +1,21 @@
+flutter_native_splash:
+
+  # ── Background ─────────────────────────────────────────────────────────────
+  color: "#FFFFFF"
+
+  # ── Centered logo ──────────────────────────────────────────────────────────
+  image: assets/icons/App_Store_1024x1024.png
+
+  # ── Platforms ──────────────────────────────────────────────────────────────
+  android: true
+  ios: true
+  web: false
+
+  # ── Android 12+ adaptive splash ────────────────────────────────────────────
+  android_12:
+    image: assets/icons/App_Store_1024x1024.png
+    color: "#FFFFFF"
+    icon_background_color: "#FFFFFF"
+
+  # ── Flavor — outputs into android/app/src/prod/ ────────────────────────────
+  flavor: prod
