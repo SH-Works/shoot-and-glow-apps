@@ -1,25 +1,15 @@
 flutter_launcher_icons:
-  # ── Source image ────────────────────────────────────────────────────────────
-  # 1024x1024 master used for all sizes
   image_path: "assets/icons/App_Store_1024x1024.png"
 
-  # ── Android ─────────────────────────────────────────────────────────────────
   android: true
-  # Adaptive icon (API 26+): white background layer + SG logo foreground layer
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/icons/App_Store_1024x1024.png"
-  # Puts icons in android/app/src/dev/res/ so only the dev flavor uses them
   flavor: dev
   min_sdk_android: 21
 
-  # ── iOS ─────────────────────────────────────────────────────────────────────
   ios: true
-  remove_alpha_ios: true    # App Store rejects icons with an alpha channel
+  remove_alpha_ios: true
 
-  # ── Web / Desktop (disabled — mobile only project) ──────────────────────────
-  web:
-    generate: false
-  windows:
-    generate: false
-  macos:
-    generate: false
+  web: { generate: false }
+  windows: { generate: false }
+  macos: { generate: false }

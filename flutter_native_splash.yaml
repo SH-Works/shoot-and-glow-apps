@@ -1,0 +1,20 @@
+flutter_native_splash:
+
+  # ── Background ─────────────────────────────────────────────────────────────
+  color: "#FFFFFF"
+
+  # ── Centered logo ──────────────────────────────────────────────────────────
+  # Transparent-background SG monogram — renders centered on white.
+  image: assets/images/icon-hd-no-bg.png
+
+  # ── Platforms ──────────────────────────────────────────────────────────────
+  android: true
+  ios: true
+  web: false
+
+  # ── Android 12+ (API 31+) fullscreen splash ────────────────────────────────
+  android_12:
+    image: assets/images/icon-hd-no-bg.png
+    color: "#FFFFFF"
+    # White circle behind the icon keeps the crimson SG mark on a clean canvas.
+    icon_background_color: "#FFFFFF"
