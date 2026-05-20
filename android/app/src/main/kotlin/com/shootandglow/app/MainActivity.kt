@@ -1,4 +1,4 @@
-package com.shootandglow.shootandglow
+package com.shootandglow.app
 
 import io.flutter.embedding.android.FlutterActivity
 
