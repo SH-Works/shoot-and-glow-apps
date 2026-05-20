@@ -106,13 +106,20 @@ class AppRouter {
   );
 
   Future<String?> _authGuard(BuildContext context, GoRouterState state) async {
-    final token = await _storage.read(key: AppConstants.tokenKey);
-    final isAuthenticated = token != null;
     final isOnAuthPage = state.matchedLocation == Routes.login ||
         state.matchedLocation == Routes.register;
 
-    if (!isAuthenticated && !isOnAuthPage) return Routes.login;
-    if (isAuthenticated && isOnAuthPage) return Routes.home;
-    return null;
+    try {
+      final token = await _storage.read(key: AppConstants.tokenKey);
+      final isAuthenticated = token != null && token.isNotEmpty;
+
+      if (!isAuthenticated && !isOnAuthPage) return Routes.login;
+      if (isAuthenticated && isOnAuthPage) return Routes.home;
+      return null;
+    } catch (_) {
+      // Secure storage can fail on some platforms; treat as logged out.
+      if (!isOnAuthPage) return Routes.login;
+      return null;
+    }
   }
 }

@@ -72,6 +72,11 @@ import 'features/home/presentation/cubit/home_cubit.dart';
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
+  // Hot restart re-runs main(); clear prior registrations to avoid crashes.
+  if (sl.isRegistered<FlutterSecureStorage>()) {
+    await sl.reset(dispose: true);
+  }
+
   // ─── External ──────────────────────────────────────────────────────────────
   const secureStorage = FlutterSecureStorage(
     aOptions: AndroidOptions(encryptedSharedPreferences: true),

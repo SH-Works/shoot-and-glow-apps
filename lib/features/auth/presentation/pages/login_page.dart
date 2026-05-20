@@ -7,6 +7,7 @@ import '../../../../core/utils/validators.dart';
 import '../../../../injection_container.dart';
 import '../bloc/auth_bloc.dart';
 import '../widgets/auth_form_field.dart';
+import '../widgets/google_sign_in_button.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -66,23 +67,25 @@ class _LoginPageState extends State<LoginPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 24),
+                      const _LoginBrandIcon(),
+                      const SizedBox(height: 32),
                       Text(
-                        'Welcome back 👋',
+                        'Selamat Datang Kembali',
                         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Login to book your creative team',
+                        'Selamat Datang Kembali, masukkan informasi Anda untuk mengakses akun Anda.',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppColors.textSecondary,
                             ),
                       ),
                       const SizedBox(height: 40),
                       AuthFormField(
-                        label: 'Email',
+                        label: 'Alamat Email',
                         hint: 'you@example.com',
                         controller: _emailController,
                         validator: Validators.email,
@@ -90,7 +93,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       const SizedBox(height: 16),
                       AuthFormField(
-                        label: 'Password',
+                        label: 'Kata Sandi',
                         hint: '••••••••',
                         controller: _passwordController,
                         validator: Validators.password,
@@ -119,19 +122,60 @@ class _LoginPageState extends State<LoginPage> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text('Login'),
+                            : const Text('Masuk'),
                       ),
                       const SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "Don't have an account? ",
+                            "Atau masuk dengan ",
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      OutlinedButton(
+                        onPressed: state is AuthLoading
+                            ? null
+                            : () => _onLogin(context),
+                        child: state is AuthLoading
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.phone_android_outlined),
+                                  const SizedBox(width: 8),
+                                  const Text('Nomor Handphone'),
+                                ],
+                            ),
+                      ),
+                      const SizedBox(height: 16),
+                      GoogleSignInButton(
+                        isLoading: state is AuthLoading,
+                        onPressed: () {
+                          // TODO: wire up Google Sign-In
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Belum punya akun? ",
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           TextButton(
                             onPressed: () => context.push(Routes.register),
-                            child: const Text('Sign up'),
+                            child: const Text('Daftar'),
                           ),
                         ],
                       ),
@@ -141,6 +185,34 @@ class _LoginPageState extends State<LoginPage> {
               ),
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+class _LoginBrandIcon extends StatelessWidget {
+  const _LoginBrandIcon();
+
+  static const _logoAsset = 'assets/images/icon-hd-no-bg.png';
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.primaryLight.withValues(alpha: 0.12),
+          shape: BoxShape.circle,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Image.asset(
+            _logoAsset,
+            height: 72,
+            width: 72,
+            fit: BoxFit.contain,
+            semanticLabel: 'ShootAndGlow',
+          ),
         ),
       ),
     );
