@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../injection_container.dart';
 import '../../../artists/domain/entities/artist.dart';
@@ -106,9 +107,9 @@ class _HeroSearchBar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Find your perfect\ncreative team',
-            style: TextStyle(
+            style: AppFonts.aBeeZee(
               color: Colors.white,
               fontSize: 22,
               fontWeight: FontWeight.w700,
@@ -217,11 +218,11 @@ class _ArtistCarousel extends StatelessWidget {
                           Text(a.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: AppFonts.aBeeZee(
                                   fontWeight: FontWeight.w600, fontSize: 13)),
                           Text(
                             DateFormatter.currency(a.priceFrom),
-                            style: const TextStyle(
+                            style: AppFonts.aBeeZee(
                                 color: AppColors.primary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600),
@@ -285,11 +286,11 @@ class _PhotographerCarousel extends StatelessWidget {
                           Text(p.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: AppFonts.aBeeZee(
                                   fontWeight: FontWeight.w600, fontSize: 13)),
                           Text(
                             DateFormatter.currency(p.priceFrom),
-                            style: const TextStyle(
+                            style: AppFonts.aBeeZee(
                                 color: AppColors.secondary,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600),

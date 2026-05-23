@@ -52,7 +52,7 @@ class _RegisterPageState extends State<RegisterPage> {
     return BlocProvider(
       create: (_) => sl<AuthBloc>(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Create Account')),
+        appBar: AppBar(title: const Text('Buat Akun')),
         body: BlocConsumer<AuthBloc, AuthState>(
           listener: (context, state) {
             if (state is AuthAuthenticated) {
@@ -75,44 +75,44 @@ class _RegisterPageState extends State<RegisterPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Join ShootAndGlow',
+                      'Bergabung dengan Shoot And Glow',
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Connect with top makeup artists & photographers',
+                      'Bergabung dengan makeup artists & photographers terbaik',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: AppColors.textSecondary,
                           ),
                     ),
                     const SizedBox(height: 32),
                     AuthFormField(
-                      label: 'Full Name',
-                      hint: 'Your full name',
+                      label: 'Nama Lengkap',
+                      hint: 'Nama Lengkap Anda',
                       controller: _nameController,
                       validator: (v) => Validators.required(v, fieldName: 'Name'),
                     ),
                     const SizedBox(height: 16),
                     AuthFormField(
-                      label: 'Email',
-                      hint: 'you@example.com',
+                      label: 'Alamat Email',
+                      hint: 'email@contoh.com',
                       controller: _emailController,
                       validator: Validators.email,
                       keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(height: 16),
                     AuthFormField(
-                      label: 'Phone (optional)',
+                      label: 'Nomor Telepon (optional)',
                       hint: '+62 8xx xxxx xxxx',
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
                     ),
                     const SizedBox(height: 16),
                     AuthFormField(
-                      label: 'Password',
-                      hint: 'Min. 8 characters',
+                      label: 'Kata Sandi',
+                      hint: 'Min. 8 karakter',
                       controller: _passwordController,
                       validator: Validators.password,
                       obscureText: _obscurePassword,
@@ -140,19 +140,19 @@ class _RegisterPageState extends State<RegisterPage> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text('Create Account'),
+                          : const Text('Buat Akun'),
                     ),
                     const SizedBox(height: 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Already have an account? ',
+                          'Sudah punya akun? ',
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         TextButton(
                           onPressed: () => context.pop(),
-                          child: const Text('Login'),
+                          child: const Text('Masuk'),
                         ),
                       ],
                     ),

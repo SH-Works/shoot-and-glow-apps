@@ -14,6 +14,14 @@
 run-dev:
 	flutter run --flavor dev -t lib/main_dev.dart
 
+# Stay on Flutter splash only (design / hot reload).
+run-dev-splash:
+	flutter run --flavor dev -t lib/main_dev.dart --dart-define=SPLASH_DEBUG=true
+
+# Skip Flutter splash → login.
+run-dev-no-splash:
+	flutter run --flavor dev -t lib/main_dev.dart --dart-define=SKIP_SPLASH=true
+
 run-staging:
 	flutter run --flavor staging -t lib/main_staging.dart
 
@@ -40,12 +48,6 @@ build-prod-aab:
 
 build-prod-ipa:
 	flutter build ipa --flavor prod -t lib/main_prod.dart --release
-
-# ── Splash screen ─────────────────────────────────────────────────────────────
-# Run after changing flutter_native_splash.yaml or the source image.
-
-splash:
-	dart run flutter_native_splash:create --path=flutter_native_splash.yaml
 
 # ── Icons ─────────────────────────────────────────────────────────────────────
 # Run after replacing any file in assets/icons/ to regenerate all native icons.

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../injection_container.dart';
 import '../cubit/booking_cubit.dart';
@@ -143,11 +144,11 @@ class _SummaryCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(label,
-                  style: const TextStyle(
+                  style: AppFonts.aBeeZee(
                       color: AppColors.textSecondary, fontSize: 12)),
               const SizedBox(height: 2),
               Text(value,
-                  style: const TextStyle(
+                  style: AppFonts.aBeeZee(
                       fontWeight: FontWeight.w600, fontSize: 15)),
             ],
           ),

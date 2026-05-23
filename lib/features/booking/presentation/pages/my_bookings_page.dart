@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../injection_container.dart';
 import '../../domain/entities/booking.dart';
@@ -38,15 +39,15 @@ class MyBookingsPage extends StatelessWidget {
             }
             if (state is BookingListLoaded) {
               if (state.bookings.isEmpty) {
-                return const Center(
+                return Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.calendar_today_outlined,
+                      const Icon(Icons.calendar_today_outlined,
                           size: 64, color: AppColors.textHint),
-                      SizedBox(height: 16),
+                      const SizedBox(height: 16),
                       Text('No bookings yet',
-                          style: TextStyle(color: AppColors.textSecondary)),
+                          style: AppFonts.aBeeZee(color: AppColors.textSecondary)),
                     ],
                   ),
                 );
@@ -115,7 +116,7 @@ class _BookingCard extends StatelessWidget {
                   ),
                   child: Text(
                     _statusLabel(booking.status),
-                    style: TextStyle(
+                    style: AppFonts.aBeeZee(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       color: _statusColor(booking.status),
@@ -132,7 +133,7 @@ class _BookingCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   DateFormatter.dateTime(booking.scheduledAt),
-                  style: const TextStyle(
+                  style: AppFonts.aBeeZee(
                       color: AppColors.textSecondary, fontSize: 13),
                 ),
               ],
@@ -145,7 +146,7 @@ class _BookingCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   DateFormatter.currency(booking.totalPrice),
-                  style: const TextStyle(
+                  style: AppFonts.aBeeZee(
                       fontWeight: FontWeight.w600, fontSize: 13),
                 ),
               ],

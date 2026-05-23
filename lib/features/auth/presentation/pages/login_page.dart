@@ -65,10 +65,11 @@ class _LoginPageState extends State<LoginPage> {
                 child: Form(
                   key: _formKey,
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 24),
-                      const _LoginBrandIcon(),
+                      const SizedBox(height: 50),
+                      // const _LoginBrandIcon(),
                       const SizedBox(height: 32),
                       Text(
                         'Selamat Datang Kembali',
@@ -78,7 +79,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Selamat Datang Kembali, masukkan informasi Anda untuk mengakses akun Anda.',
+                        'masukkan informasi Anda untuk mengakses akun Anda.',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppColors.textSecondary,
                             ),

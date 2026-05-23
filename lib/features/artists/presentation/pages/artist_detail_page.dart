@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../injection_container.dart';
 import '../cubit/artist_detail_cubit.dart';
@@ -60,9 +61,9 @@ class ArtistDetailPage extends StatelessWidget {
                                 const Icon(Icons.star, color: Colors.amber, size: 18),
                                 const SizedBox(width: 4),
                                 Text(artist.rating.toStringAsFixed(1),
-                                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                                    style: AppFonts.aBeeZee(fontWeight: FontWeight.w600)),
                                 Text(' (${artist.reviewCount})',
-                                    style: const TextStyle(color: AppColors.textSecondary)),
+                                    style: AppFonts.aBeeZee(color: AppColors.textSecondary)),
                               ],
                             ),
                           ],
@@ -73,7 +74,7 @@ class ArtistDetailPage extends StatelessWidget {
                             const Icon(Icons.location_on_outlined, size: 16, color: AppColors.textSecondary),
                             const SizedBox(width: 4),
                             Text(artist.city,
-                                style: const TextStyle(color: AppColors.textSecondary)),
+                                style: AppFonts.aBeeZee(color: AppColors.textSecondary)),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -87,7 +88,7 @@ class ArtistDetailPage extends StatelessWidget {
                         const SizedBox(height: 16),
                         Text('About', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                         const SizedBox(height: 8),
-                        Text(artist.bio, style: const TextStyle(color: AppColors.textSecondary, height: 1.6)),
+                        Text(artist.bio, style: AppFonts.aBeeZee(color: AppColors.textSecondary, height: 1.6)),
                         const SizedBox(height: 20),
                         if (artist.portfolio.isNotEmpty) ...[
                           Text('Portfolio', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
@@ -142,11 +143,11 @@ class ArtistDetailPage extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Starting from',
-                          style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                      Text('Starting from',
+                          style: AppFonts.aBeeZee(color: AppColors.textSecondary, fontSize: 12)),
                       Text(
                         DateFormatter.currency(artist.priceFrom),
-                        style: const TextStyle(
+                        style: AppFonts.aBeeZee(
                             fontWeight: FontWeight.w700,
                             fontSize: 18,
                             color: AppColors.primary),

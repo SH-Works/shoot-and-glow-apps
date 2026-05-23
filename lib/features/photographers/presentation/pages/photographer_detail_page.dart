@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../injection_container.dart';
 import '../cubit/photographer_detail_cubit.dart';
@@ -61,14 +62,14 @@ class PhotographerDetailPage extends StatelessWidget {
                                 size: 16, color: AppColors.textSecondary),
                             const SizedBox(width: 4),
                             Text(p.city,
-                                style: const TextStyle(
+                                style: AppFonts.aBeeZee(
                                     color: AppColors.textSecondary)),
                             const Spacer(),
                             const Icon(Icons.star,
                                 color: Colors.amber, size: 16),
                             const SizedBox(width: 4),
                             Text('${p.rating.toStringAsFixed(1)} (${p.reviewCount})',
-                                style: const TextStyle(
+                                style: AppFonts.aBeeZee(
                                     fontWeight: FontWeight.w600)),
                           ],
                         ),
@@ -87,7 +88,7 @@ class PhotographerDetailPage extends StatelessWidget {
                                 ?.copyWith(fontWeight: FontWeight.w600)),
                         const SizedBox(height: 8),
                         Text(p.bio,
-                            style: const TextStyle(
+                            style: AppFonts.aBeeZee(
                                 color: AppColors.textSecondary, height: 1.6)),
                         if (p.equipment.isNotEmpty) ...[
                           const SizedBox(height: 16),
@@ -165,12 +166,12 @@ class PhotographerDetailPage extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Starting from',
-                          style: TextStyle(
+                      Text('Starting from',
+                          style: AppFonts.aBeeZee(
                               color: AppColors.textSecondary, fontSize: 12)),
                       Text(
                         DateFormatter.currency(p.priceFrom),
-                        style: const TextStyle(
+                        style: AppFonts.aBeeZee(
                             fontWeight: FontWeight.w700,
                             fontSize: 18,
                             color: AppColors.secondary),
