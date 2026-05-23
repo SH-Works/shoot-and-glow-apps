@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 import 'app_colors.dart';
+import 'app_fonts.dart';
 
 class AppTheme {
   AppTheme._();
 
   static ThemeData get light {
-    return ThemeData(
+    final base = ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
@@ -15,12 +18,12 @@ class AppTheme {
         error: AppColors.error,
       ),
       scaffoldBackgroundColor: AppColors.background,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.surface,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: TextStyle(
+        titleTextStyle: AppFonts.aBeeZee(
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
@@ -34,7 +37,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(50),
           ),
-          textStyle: const TextStyle(
+          textStyle: AppFonts.aBeeZee(
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
@@ -70,7 +73,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.error),
         ),
-        hintStyle: const TextStyle(color: AppColors.textHint),
+        hintStyle: AppFonts.aBeeZee(color: AppColors.textHint),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -82,7 +85,10 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.primaryLight.withValues(alpha: 0.15),
-        labelStyle: const TextStyle(color: AppColors.primary, fontSize: 12),
+        labelStyle: AppFonts.aBeeZee(
+          color: AppColors.primary,
+          fontSize: 12,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
@@ -91,6 +97,13 @@ class AppTheme {
         thickness: 1,
         space: 0,
       ),
+    );
+
+    final textTheme = GoogleFonts.aBeeZeeTextTheme(base.textTheme);
+
+    return base.copyWith(
+      textTheme: textTheme,
+      primaryTextTheme: GoogleFonts.aBeeZeeTextTheme(base.primaryTextTheme),
     );
   }
 }

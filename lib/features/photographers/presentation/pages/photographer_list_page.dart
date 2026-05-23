@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../injection_container.dart';
 import '../cubit/photographer_list_cubit.dart';
@@ -83,7 +84,7 @@ class PhotographerListPage extends StatelessWidget {
                                           ?.copyWith(fontWeight: FontWeight.w600)),
                                   const SizedBox(height: 4),
                                   Text(p.city,
-                                      style: const TextStyle(
+                                      style: AppFonts.aBeeZee(
                                           color: AppColors.textSecondary, fontSize: 12)),
                                   const SizedBox(height: 4),
                                   Wrap(
@@ -92,7 +93,7 @@ class PhotographerListPage extends StatelessWidget {
                                         .take(2)
                                         .map((g) => Chip(
                                               label: Text(g,
-                                                  style: const TextStyle(fontSize: 10)),
+                                                  style: AppFonts.aBeeZee(fontSize: 10)),
                                               padding: EdgeInsets.zero,
                                               materialTapTargetSize:
                                                   MaterialTapTargetSize.shrinkWrap,
@@ -102,7 +103,7 @@ class PhotographerListPage extends StatelessWidget {
                                   const SizedBox(height: 4),
                                   Text(
                                     'From ${DateFormatter.currency(p.priceFrom)}',
-                                    style: const TextStyle(
+                                    style: AppFonts.aBeeZee(
                                         color: AppColors.primary,
                                         fontWeight: FontWeight.w600,
                                         fontSize: 13),
@@ -115,7 +116,7 @@ class PhotographerListPage extends StatelessWidget {
                               children: [
                                 const Icon(Icons.star, color: Colors.amber, size: 14),
                                 Text(p.rating.toStringAsFixed(1),
-                                    style: const TextStyle(
+                                    style: AppFonts.aBeeZee(
                                         fontWeight: FontWeight.w600, fontSize: 13)),
                               ],
                             ),

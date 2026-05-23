@@ -40,13 +40,11 @@ dependencies:
   flutter_secure_storage: ^9.2.4
 
   # UI helpers
+  google_fonts: ^6.2.1
   flutter_svg: ^2.0.17
   cached_network_image: ^3.4.1
   shimmer: ^3.0.0
   intl: ^0.20.2
-
-  # Splash screen
-  flutter_native_splash: ^2.4.3
 
 dev_dependencies:
   flutter_test:

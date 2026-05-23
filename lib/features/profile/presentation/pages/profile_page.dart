@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../injection_container.dart';
 import '../cubit/profile_cubit.dart';
 
@@ -68,7 +69,7 @@ class ProfilePage extends StatelessWidget {
                     ),
                     Text(
                       profile.email,
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: AppFonts.aBeeZee(color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 32),
                     _ProfileItem(icon: Icons.phone_outlined, label: 'Phone',
@@ -120,10 +121,10 @@ class _ProfileItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(label,
-                  style: const TextStyle(
+                  style: AppFonts.aBeeZee(
                       color: AppColors.textSecondary, fontSize: 12)),
               Text(value,
-                  style: const TextStyle(
+                  style: AppFonts.aBeeZee(
                       fontWeight: FontWeight.w500, fontSize: 15)),
             ],
           ),

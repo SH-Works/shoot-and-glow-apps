@@ -13,6 +13,8 @@ import '../../features/booking/presentation/pages/booking_confirm_page.dart';
 import '../../features/booking/presentation/pages/booking_success_page.dart';
 import '../../features/booking/presentation/pages/my_bookings_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
+import '../../features/splash/presentation/pages/splash_page.dart';
+import '../config/splash_config.dart';
 import '../constants/app_constants.dart';
 import 'routes.dart';
 
@@ -22,9 +24,14 @@ class AppRouter {
   AppRouter(this._storage);
 
   late final GoRouter router = GoRouter(
-    initialLocation: Routes.home,
+    initialLocation: kSkipFlutterSplash ? Routes.login : Routes.splash,
     redirect: _authGuard,
     routes: [
+      GoRoute(
+        path: Routes.splash,
+        name: Routes.splash,
+        builder: (_, __) => const SplashPage(),
+      ),
       GoRoute(
         path: Routes.login,
         name: Routes.login,
@@ -106,8 +113,13 @@ class AppRouter {
   );
 
   Future<String?> _authGuard(BuildContext context, GoRouterState state) async {
-    final isOnAuthPage = state.matchedLocation == Routes.login ||
-        state.matchedLocation == Routes.register;
+    final location = state.matchedLocation;
+
+    // Splash handles its own navigation to login/home.
+    if (location == Routes.splash) return null;
+
+    final isOnAuthPage =
+        location == Routes.login || location == Routes.register;
 
     try {
       final token = await _storage.read(key: AppConstants.tokenKey);
@@ -117,7 +129,6 @@ class AppRouter {
       if (isAuthenticated && isOnAuthPage) return Routes.home;
       return null;
     } catch (_) {
-      // Secure storage can fail on some platforms; treat as logged out.
       if (!isOnAuthPage) return Routes.login;
       return null;
     }

@@ -11,6 +11,22 @@
       "flutterMode": "debug"
     },
     {
+      "name": "Run DEV (splash only)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "args": ["--flavor", "dev", "--dart-define=SPLASH_DEBUG=true"],
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Run DEV (no splash)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "args": ["--flavor", "dev", "--dart-define=SKIP_SPLASH=true"],
+      "flutterMode": "debug"
+    },
+    {
       "name": "Run DEV (profile)",
       "request": "launch",
       "type": "dart",

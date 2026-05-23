@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_fonts.dart';
 import '../../../../injection_container.dart';
 import '../../domain/entities/booking.dart';
 import '../cubit/booking_cubit.dart';
@@ -94,7 +95,7 @@ class _SelectSlotPageState extends State<SelectSlotPage> {
                             child: Center(
                               child: Text(
                                 DateFormat('HH:mm').format(slot.startTime),
-                                style: TextStyle(
+                                style: AppFonts.aBeeZee(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                   color: !slot.isAvailable
@@ -182,7 +183,7 @@ class _DatePicker extends StatelessWidget {
                 children: [
                   Text(
                     DateFormat('EEE').format(date),
-                    style: TextStyle(
+                    style: AppFonts.aBeeZee(
                       fontSize: 11,
                       color: isSelected ? Colors.white70 : AppColors.textSecondary,
                     ),
@@ -190,7 +191,7 @@ class _DatePicker extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     date.day.toString(),
-                    style: TextStyle(
+                    style: AppFonts.aBeeZee(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: isSelected ? Colors.white : AppColors.textPrimary,
